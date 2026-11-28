@@ -1,1 +1,42 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Redirecting...</title>
+</head>
+<body>
+
+<p id="status">Redirecting...</p>
+
+<script>
+(function () {
+    const BASE_URL = "https://argikaisl.github.io/hfc/gua/";
+
+    const params = new URLSearchParams(window.location.search);
+    let filename = params.get("GetFoldersAndFiles");
+
+    if (!filename) {
+        document.getElementById("status").textContent =
+            "Invalid or missing filename";
+        return;
+    }
+
+    filename = filename.trim().replace(/\.[^.]+$/, "");
+
+    if (!/^[a-zA-Z0-9 _-]+$/.test(filename)) {
+        document.getElementById("status").textContent =
+            "Invalid filename";
+        return;
+    }
+
+    const destination =
+        BASE_URL + encodeURIComponent(filename) + ".html";
+
+    window.location.replace(destination);
+})();
+</script>
+
+</body>
+</html>
